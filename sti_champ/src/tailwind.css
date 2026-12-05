@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+
+@theme {
+  --color-champ-bg: #080714;
+  --color-champ-sidebar: #100d25;
+  --color-champ-card: #121027;
+  --color-champ-light: #1b1737;
+  --color-champ-purple: #6815f5;
+  --color-champ-gold: #ffc400;
+  --color-champ-muted: #aaa5c4;
+  --color-champ-border: #302753;
+}

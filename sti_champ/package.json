@@ -1,0 +1,12 @@
+{
+  "name": "sti-champ-offline-dashboard",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Blue-and-gold STI CHAMP student competition portal prototype",
+  "scripts": {
+    "build:css": "node build_tailwind.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.1.10"
+  }
+}
