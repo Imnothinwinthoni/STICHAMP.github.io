@@ -1,2 +1,0 @@
-/* Locally bundled Tailwind-style utility layer; no CDN required. */
-.min-h-screen{min-height:100vh}.flex{display:flex}.grid{display:grid}.hidden{display:none!important}.flex-1{flex:1}.min-w-0{min-width:0}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.w-full{width:100%}.text-white{color:#fff}.rounded-xl{border-radius:1rem}.border{border:1px solid var(--border)}.p-4{padding:1rem}.font-bold{font-weight:700}
