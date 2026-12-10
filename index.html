@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>STI CHAMP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/static/css/tailwind.css?v=20261211-render1">
+  <link rel="stylesheet" href="/static/css/app.css?v=20261211-render1">
+</head>
+<body>
+  <div id="auth" class="auth-wrap">
+    <div class="auth-copy">
+      <img src="/static/images/sti-champ-logo.png" alt="STI CHAMP logo">
+      <div class="auth-tagline">COMPETE. CONNECT.<br><strong>BECOME A CHAMPION.</strong></div>
+      <p>ONE STI. MANY TALENTS. ENDLESS POSSIBILITIES.</p>
+    </div>
+    <div class="auth-card">
+      <div class="brand">
+        <img class="brand-logo" src="/static/images/sti-champ-logo.png" alt="STI CHAMP logo">
+        <div>
+          <b>STI <span>CHAMP</span></b>
+          <small>Student Competition Hub</small>
+        </div>
+      </div>
+      <h1>Welcome to STI CHAMP</h1>
+      <p class="muted">Sign in using the School ID and password provided by your school.</p>
+      <form id="loginForm">
+        <label>School ID Number
+          <input name="school_id" required autocomplete="username" placeholder="Enter your School ID">
+        </label>
+        <label>Password
+          <input name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+        </label>
+        <button class="btn gold full">Sign In</button>
+      </form>
+      <p class="hint">Your branch is assigned automatically using your official school record. If you have not received your login details, contact your branch administrator.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="/static/images/sti-champ-logo.png" alt="STI CHAMP logo">
+        <div>
+          <b>STI <span>CHAMP</span></b>
+          <small>Compete. Connect.</small>
+        </div>
+      </div>
+
+      <div class="branch-pill-box">
+        <span class="branch-caption">BRANCH PORTAL</span>
+        <div class="branch-label" id="sideBranch">STI BRANCH</div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="nav active" type="button" data-page="overview"><span>Overview</span></button>
+        <button class="nav" type="button" data-page="events"><span>Events</span></button>
+        <button class="nav" type="button" data-page="account"><span>My Account</span></button>
+        <button class="nav nav-disabled" type="button" disabled><span>Competitions</span></button>
+        <button class="nav nav-disabled" type="button" disabled><span>Clubs</span></button>
+        <button class="nav nav-disabled" type="button" disabled><span>Scrimmage Hub</span></button>
+        <button class="nav nav-disabled" type="button" disabled><span>Leaderboards</span></button>
+        <button class="nav nav-disabled" type="button" disabled><span>Livestream</span></button>
+      </nav>
+
+      <div class="side-slogan">
+        <span>ONE STI.</span>
+        <span>MANY TALENTS.</span>
+        <strong>ENDLESS POSSIBILITIES.</strong>
+      </div>
+
+      <div class="side-bottom">
+        <span id="sideRole"></span>
+        <button class="btn outline full" type="button" id="logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <div class="eyebrow">STI CHAMP // <span id="crumb">OVERVIEW</span></div>
+          <h1 id="pageTitle">Branch Overview</h1>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="cyber-search">
+            <input type="search" disabled aria-label="Search" placeholder="Search teams, clubs, or events...">
+          </div>
+          <div class="topbar-branch" id="topBranch">STI College Davao</div>
+          <div class="userbox">
+            <div class="avatar" id="avatar">S</div>
+            <div>
+              <b id="userName">User</b>
+              <small id="userRole">Role</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="overviewPage" class="page">
+        <div class="overview-top-grid">
+          <div class="overview-hero cyber-box">
+            <div class="hero-copy">
+              <span class="tag">STI CHAMP // COMPETE. CONNECT.</span>
+              <h2>STI <em>CHAMP</em></h2>
+              <p class="hero-sub">Compete. Connect. Become a Champion. Stay updated with branch activities, upcoming intramurals, and campus standings.</p>
+              <div class="hero-actions">
+                <button class="btn gold" type="button" data-open-events>Explore Upcoming Events</button>
+                <button class="btn outline" type="button" data-open-page="account">My Account</button>
+              </div>
+            </div>
+            <div class="hero-art">
+              <img src="/static/images/sti-champ-logo.png" alt="STI CHAMP logo">
+            </div>
+          </div>
+
+          <section class="panel cyber-box upcoming-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">SCHEDULE</span>
+                <h2>Upcoming Events</h2>
+              </div>
+              <button class="text-action" type="button" data-open-events>View All</button>
+            </div>
+            <div id="nextEvents" class="upcoming-list">
+              <div class="upcoming-item">
+                <div>
+                  <b>STI Davao Intramurals 2027</b>
+                  <span>Intramurals · January 22, 2027 · STI College Davao Campus</span>
+                </div>
+                <span class="status-pill online">Scheduled</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="stats">
+          <article class="stat cyber-box">
+            <small>UPCOMING EVENTS</small>
+            <b id="eventCount">1</b>
+            <span>Scheduled for your STI branch</span>
+          </article>
+          <article class="stat cyber-box">
+            <small>RECENT EVENTS</small>
+            <b>0</b>
+            <span>No completed events yet</span>
+          </article>
+          <article class="stat cyber-box">
+            <small>BRANCHES</small>
+            <b>4</b>
+            <span>Active STI campuses</span>
+          </article>
+        </div>
+
+        <div class="overview-mid-grid">
+          <section class="panel cyber-box livestream-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">BROADCAST</span>
+                <h2>Live Stream</h2>
+              </div>
+              <span class="status-pill">Offline</span>
+            </div>
+            <div class="stream-placeholder">
+              <div class="stream-top-bar">
+                <span class="stream-badge">OFFLINE</span>
+                <span class="stream-note">WATCH ON WEBSITE ONLY</span>
+              </div>
+              <div class="stream-center">
+                <strong>LIVESTREAM ARENA</strong>
+                <p>No live broadcast in progress. Match streaming and live scoreboards will appear here when live.</p>
+              </div>
+              <div class="stream-bottom-bar">
+                <span>STI CAMPUS FEED</span>
+                <span>STANDBY</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel cyber-box leaderboard-panel">
+            <div class="panel-head leaderboard-card-head">
+              <div>
+                <span class="eyebrow">CURRENT STANDINGS</span>
+                <h2>Branch Leaderboard</h2>
+                <p class="panel-sub">All scores begin at zero until official results are recorded.</p>
+              </div>
+            </div>
+            <div class="leaderboard-tabs" aria-label="Competition divisions">
+              <span class="tab-chip active">All Branches</span>
+              <span class="tab-chip">Sports</span>
+              <span class="tab-chip">eSports</span>
+              <span class="tab-chip">Board Games</span>
+              <span class="tab-chip">Knowledge</span>
+            </div>
+            <div class="leaderboard-table">
+              <div class="leaderboard-row leaderboard-head">
+                <span>RANK</span>
+                <span>BRANCH</span>
+                <span>POINTS</span>
+                <span>WINS</span>
+              </div>
+              <div class="leaderboard-row">
+                <span class="rank">01</span>
+                <strong>STI College Davao</strong>
+                <b>0</b>
+                <span>0</span>
+              </div>
+              <div class="leaderboard-row">
+                <span class="rank">02</span>
+                <strong>STI College Tagum</strong>
+                <b>0</b>
+                <span>0</span>
+              </div>
+              <div class="leaderboard-row">
+                <span class="rank">03</span>
+                <strong>STI College Cagayan de Oro</strong>
+                <b>0</b>
+                <span>0</span>
+              </div>
+              <div class="leaderboard-row">
+                <span class="rank">04</span>
+                <strong>STI College General Santos</strong>
+                <b>0</b>
+                <span>0</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="overview-bottom-grid">
+          <section class="panel categories-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">DIVISIONS</span>
+                <h2>Competition Categories</h2>
+              </div>
+            </div>
+            <div class="category-grid">
+              <article class="category-card cyber-box">
+                <span class="cat-kicker">DIVISION</span>
+                <h3>Sports</h3>
+                <p>Basketball, Volleyball, &amp; more</p>
+                <span class="cat-footer">ATHLETICS</span>
+              </article>
+              <article class="category-card cyber-box">
+                <span class="cat-kicker">DIVISION</span>
+                <h3>eSports</h3>
+                <p>MLBB, Valorant, &amp; more</p>
+                <span class="cat-footer">DIGITAL ARENA</span>
+              </article>
+              <article class="category-card cyber-box">
+                <span class="cat-kicker">DIVISION</span>
+                <h3>Board Games</h3>
+                <p>Chess, Checkers, &amp; more</p>
+                <span class="cat-footer">STRATEGY</span>
+              </article>
+              <article class="category-card cyber-box">
+                <span class="cat-kicker">DIVISION</span>
+                <h3>Knowledge Games</h3>
+                <p>ThinkQuest, Quiz Bee, &amp; more</p>
+                <span class="cat-footer">ACADEMIC</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel cyber-box scrimmage-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">MATCHMAKING</span>
+                <h2>Scrimmage Hub</h2>
+              </div>
+              <span class="status-pill">Inter-Branch</span>
+            </div>
+            <div class="scrim-versus-box">
+              <div class="scrim-team">
+                <small>HOME BRANCH</small>
+                <strong>STI College Davao</strong>
+              </div>
+              <div class="scrim-vs">VS</div>
+              <div class="scrim-team">
+                <small>CHALLENGER</small>
+                <strong>STI College Tagum</strong>
+              </div>
+            </div>
+            <p class="scrim-note">Face-to-face and inter-branch scrimmage matchups across STI campuses.</p>
+          </section>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">NETWORK</span>
+            <h2>STI Branches</h2>
+            <p>Participating STI campuses across the network.</p>
+          </div>
+        </div>
+        <div class="branch-cards">
+          <article class="branch-card cyber-box">
+            <div>
+              <h3>STI College Davao</h3>
+              <p>Davao City, Philippines</p>
+            </div>
+            <span class="branch-status">Active</span>
+          </article>
+          <article class="branch-card cyber-box">
+            <div>
+              <h3>STI College Tagum</h3>
+              <p>Tagum City, Philippines</p>
+            </div>
+            <span class="branch-status">Active</span>
+          </article>
+          <article class="branch-card cyber-box">
+            <div>
+              <h3>STI College Cagayan de Oro</h3>
+              <p>Cagayan de Oro City, Philippines</p>
+            </div>
+            <span class="branch-status">Active</span>
+          </article>
+          <article class="branch-card cyber-box">
+            <div>
+              <h3>STI College General Santos</h3>
+              <p>General Santos City, Philippines</p>
+            </div>
+            <span class="branch-status">Active</span>
+          </article>
+        </div>
+
+        <div class="two-col overview-footer-panels">
+          <section class="panel cyber-box">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">RECENT ACTIVITY</span>
+                <h2>Recent Events</h2>
+              </div>
+            </div>
+            <div class="empty">
+              <b>No recent events</b>
+              <span>Completed activities will appear here after an event has taken place.</span>
+            </div>
+          </section>
+          <section class="panel cyber-box welcome-panel">
+            <span class="eyebrow">SESSION ACTIVE</span>
+            <h2>Welcome, <span id="welcomeName">Student</span>.</h2>
+            <p>Your branch workspace is ready. Check upcoming campus events and customize your profile in My Account.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="eventsPage" class="page hidden">
+        <div class="section-heading top-events-heading">
+          <div>
+            <span class="eyebrow">YOUR BRANCH EVENT</span>
+            <h2 id="myBranchEventsTitle">STI Branch Events</h2>
+            <p>Pinned at the top for your home campus.</p>
+          </div>
+        </div>
+        <div id="myBranchEventsList" class="event-list"></div>
+
+        <div class="events-hero cyber-box">
+          <div>
+            <span class="tag">CAMPUS EVENTS NETWORK</span>
+            <h2>Events &amp; <em>Intramurals</em></h2>
+            <p>View your home branch schedule above or choose another STI branch below.</p>
+          </div>
+          <div class="event-date-card cyber-box" id="nextEventDateCard">
+            <small>NEXT HOME EVENT</small>
+            <strong id="nextEventDay">22</strong>
+            <span id="nextEventMonthYear">JANUARY 2027</span>
+          </div>
+        </div>
+
+        <div class="section-heading branch-filter-heading">
+          <div>
+            <span class="eyebrow">OTHER BRANCHES</span>
+            <h2>Explore Branch Events</h2>
+            <p>Select a branch to view events happening across STI campuses.</p>
+          </div>
+          <label class="branch-select-wrap">
+            <span>Branch Filter</span>
+            <select id="branchEventSelect" aria-label="Choose branch events">
+              <option value="other">All Other Branches</option>
+              <option value="all">All Branches</option>
+            </select>
+          </label>
+        </div>
+        <div id="branchFilterPills" class="branch-filter-pills" role="group" aria-label="Branch choices"></div>
+        <div id="eventsList" class="event-list"></div>
+
+        <div class="section-heading recent-heading">
+          <div>
+            <span class="eyebrow">EVENT HISTORY</span>
+            <h2>Recent Events</h2>
+            <p>Completed events from your branch.</p>
+          </div>
+        </div>
+        <div class="panel cyber-box empty recent-empty">
+          <b>No recent events yet</b>
+          <span>There are no completed events to show. This section will update after an event has finished.</span>
+        </div>
+      </section>
+
+      <section id="accountPage" class="page hidden">
+        <div class="panel account-card">
+          <div class="profile-banner" id="accountBannerPreview">
+            <span class="banner-badge" id="accountBannerTag">STI CHAMP PROFILE</span>
+          </div>
+
+          <div class="profile-header-block">
+            <div class="avatar large profile-avatar" id="accountAvatar">S</div>
+            <div class="profile-identity">
+              <h2 id="accountName">Student Name</h2>
+              <p class="profile-nickname" id="accountNicknameDisplay"></p>
+              <p id="accountId" class="muted"></p>
+            </div>
+            <div class="applied-pill-display" id="accountAppliedDisplay">No competition applied yet</div>
+          </div>
+
+          <div class="account-details">
+            <div class="account-detail-box cyber-box">
+              <small>ACCOUNT TYPE</small>
+              <b id="accountRole"></b>
+            </div>
+            <div class="account-detail-box cyber-box">
+              <small>BRANCH</small>
+              <b id="accountBranch"></b>
+            </div>
+            <div class="account-detail-box cyber-box">
+              <small>TEAM</small>
+              <b id="accountTeam">Not assigned</b>
+            </div>
+            <div class="account-detail-box cyber-box">
+              <small>APPLIED CATEGORY</small>
+              <b id="accountCategoryValue">Not selected</b>
+            </div>
+          </div>
+
+          <div class="password-panel">
+            <h3>Customize Profile &amp; Competition Application</h3>
+            <p class="hint">Set your nickname, upload your profile picture and banner, and choose which competition division you are applying for.</p>
+            <form id="profileForm" class="profile-editor">
+              <div class="form-grid">
+                <label>Nickname
+                  <input name="nickname" id="nicknameInput" maxlength="40" placeholder="Enter your nickname or gamer tag">
+                </label>
+                <label>Profile Picture
+                  <div class="file-control">
+                    <input type="file" id="avatarUpload" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <button class="btn outline mini-btn" type="button" id="clearAvatarBtn">Reset</button>
+                  </div>
+                </label>
+                <label class="wide">Profile Banner Image
+                  <div class="file-control">
+                    <input type="file" id="bannerUpload" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <button class="btn outline mini-btn" type="button" id="clearBannerBtn">Reset</button>
+                  </div>
+                </label>
+              </div>
+
+              <div class="preset-row">
+                <span class="field-caption">Or choose a Blue &amp; Gold Banner Theme:</span>
+                <div class="preset-buttons">
+                  <button class="preset-chip" type="button" data-banner-preset="preset:cyber-blue">Cyber Blue</button>
+                  <button class="preset-chip" type="button" data-banner-preset="preset:royal-gold">Royal Gold</button>
+                  <button class="preset-chip" type="button" data-banner-preset="preset:horizon-grid">Horizon Grid</button>
+                </div>
+              </div>
+
+              <div class="category-picker">
+                <span class="field-caption">Competition Application (Choose what you apply for):</span>
+                <div class="apply-grid" role="radiogroup" aria-label="Competition application">
+                  <button class="apply-choice cyber-box" type="button" data-apply-category="Sports">
+                    <strong>Sports</strong>
+                    <span>Basketball, Volleyball, &amp; Athletics</span>
+                  </button>
+                  <button class="apply-choice cyber-box" type="button" data-apply-category="eSports">
+                    <strong>eSports</strong>
+                    <span>MLBB, CODM, Valorant, &amp; more</span>
+                  </button>
+                  <button class="apply-choice cyber-box" type="button" data-apply-category="Knowledge Games">
+                    <strong>Knowledge Games</strong>
+                    <span>ThinkQuest, Quiz Bee, &amp; Trivia</span>
+                  </button>
+                  <button class="apply-choice cyber-box" type="button" data-apply-category="Board Games">
+                    <strong>Board Games</strong>
+                    <span>Chess, Checkers, &amp; Strategy</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="category-picker hidden" id="gamePickerSection">
+                <span class="field-caption" id="gamePickerTitle">Select What You Are Playing:</span>
+                <div class="game-grid" id="gameChoicesGrid" role="radiogroup" aria-label="Specific game or sport"></div>
+              </div>
+
+              <div class="profile-save-row">
+                <button class="btn gold" type="submit">Save Profile &amp; Application</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="password-panel">
+            <h3>Change Password</h3>
+            <p class="hint">Use the password provided by your school first, then set your own password if you want.</p>
+            <form id="passwordForm" class="form-grid">
+              <label>Current password
+                <input name="current_password" type="password" required autocomplete="current-password">
+              </label>
+              <label>New password
+                <input name="new_password" type="password" required minlength="10" autocomplete="new-password">
+              </label>
+              <label>Confirm new password
+                <input name="confirm_password" type="password" required minlength="10" autocomplete="new-password">
+              </label>
+              <button class="btn gold">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>STI CHAMP · Branch-specific student competition platform</footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/js/app.js?v=20261211-render1"></script>
+</body>
+</html>
